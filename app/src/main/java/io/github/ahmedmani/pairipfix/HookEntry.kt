@@ -6,6 +6,7 @@ import com.highcapable.yukihookapi.hook.factory.configure
 import com.highcapable.yukihookapi.hook.factory.encase
 import com.highcapable.yukihookapi.hook.log.YLog
 import com.highcapable.yukihookapi.hook.xposed.YukiHookXposedModule
+import io.github.ahmedmani.pairipfix.hooks.InstallerPackageBypass
 import io.github.ahmedmani.pairipfix.hooks.LicenseActivityBypass
 import io.github.ahmedmani.pairipfix.hooks.LicenseClientBypass
 import io.github.ahmedmani.pairipfix.hooks.LicenseResponseBypass
@@ -39,7 +40,8 @@ object HookEntry : YukiHookXposedModule {
             SignatureBypass(),
             LicenseClientBypass(),
             LicenseActivityBypass(),
-            LicenseResponseBypass()
+            LicenseResponseBypass(),
+            InstallerPackageBypass()
         )
 
         var successCount = 0
