@@ -28,17 +28,14 @@ class InstallerPackageBypass : BaseHook() {
         }
 
         if (classExists(SOURCE_INFO)) {
-            success = hookReturnConstant(
-                PACKAGE_MANAGER,
-                "getInstallerPackageName",
-                PLAY_STORE,
-                String::class.java,
-            )
-            hookReturnConstant(SOURCE_INFO, "getInitiatingPackageName", PLAY_STORE)
-            hookReturnConstant(SOURCE_INFO, "getInstallingPackageName", PLAY_STORE)
-            hookReturnConstant(SOURCE_INFO, "getUpdateOwnerPackageName", PLAY_STORE)
+            success = hookReturnConstant(SOURCE_INFO, "getInitiatingPackageName", PLAY_STORE)
+            YLog.debug("[InstallerPackage] getInitiatingPackageName hook result: $success")
 
-            YLog.debug("[InstallerPackage] getInstallerPackageName hook result: $success")
+            success = hookReturnConstant(SOURCE_INFO, "getInstallingPackageName", PLAY_STORE)
+            YLog.debug("[InstallerPackage] getInstallingPackageName hook result: $success")
+
+            success = hookReturnConstant(SOURCE_INFO, "getUpdateOwnerPackageName", PLAY_STORE)
+            YLog.debug("[InstallerPackage] getUpdateOwnerPackageName hook result: $success")
         } else {
             YLog.error("[InstallerPackage] InstallSourceInfo not found")
         }
